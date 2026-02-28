@@ -1,0 +1,11 @@
+{
+    "last_config": {
+        "spec_path": "create_system_state_spec/SPEC.md",
+        "implementation_plan_path": "create_system_state_spec/IMPLEMENTATION_PLAN.md",
+        "tasks_path": "create_system_state_spec/TASKS.md",
+        "allowed_directories": [
+  "flow_care_api/",
+  " flowcare_app/"
+]
+    }
+}

@@ -1,0 +1,15 @@
+# Ralph runtime files
+.ralph/.loop_state
+.ralph/logs/
+.ralph_runtime_prompt.md
+CONTEXT_TASK.md
+
+# Ralph project configuration (opcional: remova se quiser versionar)
+.ralphrc
+
+# Backup files
+*.backup
+*.bak
+
+# OS files
+.DS_Store

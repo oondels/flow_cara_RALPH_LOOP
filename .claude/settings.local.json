@@ -1,0 +1,60 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f *)"
+    ],
+    "ask": [
+      "Bash(git push*)"
+    ],
+    "allow": [
+      "Bash",
+      "WebFetch",
+      "mcp__sequential-thinking__*",
+      "mcp__fetch__*"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "5"
+  },
+  "mcpServers": {
+    "sequential-thinking": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "type": "stdio"
+    },
+    "fetch": {
+      "command": "cmd",
+      "args": ["/c", "uvx", "mcp-server-fetch"],
+      "type": "stdio"
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/master_sync_check.sh",
+            "statusMessage": "Verificando atualizacoes no master...",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/typescript_check.sh",
+            "statusMessage": "Verificando TypeScript...",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
